@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>DealFloor: the highest Amazon deal price each product can carry</title>
+<meta name="description" content="Free, open-source check for Amazon sellers. Drop in your order reports and see the highest deal price that fits the 60-day, 30-day and reference price rules. Nothing is uploaded.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<header>
+  <a class="name" href="./"><img src="icon.svg" alt="" width="28" height="28">DealFloor</a>
+  <a href="https://github.com/cortex-duo/dealfloor">Source on GitHub</a>
+</header>
+<main>
+  <section id="intro">
+    <h1>How high can your deal price&nbsp;be?</h1>
+    <p class="lead">Amazon checks a deal against what customers paid in the last 60 days. One old coupon can cap your price. Drop in your order reports to see the cap for every product, the sale that set it, and the day it lifts.</p>
+    <label id="drop" for="files">
+      <input id="files" type="file" multiple accept=".txt,.tsv,.csv,text/plain,text/csv">
+      <strong>Choose your All Orders reports</strong>
+      <span>or drop the files here. Three monthly reports cover the 90 days the rules use.</span>
+    </label>
+    <p class="row"><button id="sample" type="button" class="plain">Try it with sample data</button>
+      <span class="quiet">Your files stay on this device. This page is not allowed to send anything.</span></p>
+    <details>
+      <summary>Where to find the report</summary>
+      <p>In Seller Central, open <b>Reports</b> and look for <b>All Orders</b> under Fulfillment or Order Reports. Request it by order date for each of the last three months and download the .txt files.</p>
+    </details>
+  </section>
+  <p id="error" role="alert" hidden></p>
+  <section id="result" hidden>
+    <div class="bar">
+      <label>Deal starts<input id="start" type="date"></label>
+      <label class="wide">Deal type<select id="type"></select></label>
+      <label>Leave out sales from<input id="exFrom" type="date"></label>
+      <label>to<input id="exTo" type="date"></label>
+      <label class="grow">Find<input id="find" type="search" placeholder="Title, ASIN or SKU"></label>
+    </div>
+    <div class="row between"><p id="summary" class="quiet" aria-live="polite"></p>
+      <p class="row"><button id="csv" type="button">Download CSV</button><button id="again" type="button" class="plain">Use other files</button></p></div>
+    <p id="warning" hidden></p>
+    <div id="list"></div>
+    <button id="more" type="button" class="plain" hidden>Show more products</button>
+  </section>
+  <section id="rules">
+    <h2>What it checks</h2>
+    <dl>
+      <div><dt>60-day low</dt><dd>The deal price must not be above the lowest price paid in the 60 days before the deal. Coupons and past deals count.</dd></div>
+      <div><dt>30-day low, less 5%</dt><dd>It must also be at least 5% below the lowest price paid in the last 30 days.</dd></div>
+      <div><dt>Reference price</dt><dd>It must be 15% or 20% below the reference price, depending on the deal type. DealFloor estimates the Typical Price from your sales. If Seller Central shows another figure, type it in.</dd></div>
+    </dl>
+    <p>These are the rules published for Amazon's 2026 events, and Amazon can change them. Seller Central shows the figure that counts. DealFloor only sees your own orders, so another seller's lower price on the same ASIN, or a lower price at another retailer, can bring the cap down further.</p>
+  </section>
+</main>
+<footer>Free and open source, MIT license. Made by <a href="https://cortexduo.com/en/">Cortexduo</a>. Not affiliated with Amazon.</footer>
+<script src="core.js"></script>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+</html>
